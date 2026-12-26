@@ -46,6 +46,15 @@ jobs:
           flags=()
           if [[ "$PRERELEASE" == "true" ]]; then
             flags+=(--prerelease --latest=false)
+          elif gh release view "$tag" > /dev/null 2>&1; then
+            echo "Release already exists. Verify the asset and sync the update feed."
+            exit 0
           fi
           gh release create "$tag" "$asset" --target "$GITHUB_SHA" \
             --title "$tag" --notes "$tag" "${flags[@]}"
+
+      - name: Update Bob appcast on main
+        if: ${{ !inputs.prerelease }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run release:appcast

@@ -12,7 +12,7 @@ npm run ci
 ```
 
 - `npm run build` 读取 `package.json` 的版本，生成 `dist/Qwen-MT-Plus-<VERSION>.bobplugin`。构建脚本将版本写入包内的 `info.json`，保持源文件不变。
-- `npm test` 使用 Node 内置测试框架验证 Bob 回调、翻译请求、流式解析和用量显示。测试无需 API Key。
+- `npm test` 使用 Node 内置测试框架验证 Bob 回调、翻译请求、流式解析、用量显示和更新清单。测试无需 API Key，也不会写入 GitHub。
 - `npm run ci` 依次完成构建和测试。构建会解压并逐个核对文件，在提供 JavaScriptCore 命令行工具的 macOS 上还会运行冒烟测试。
 
 `fflate` 仅用于构建。安装包内只包含插件清单和四个 JavaScript 文件。
@@ -23,7 +23,13 @@ npm run ci
 2. 确认默认分支包含 [Release 工作流](.github/workflows/release.yml)。进入 GitHub 的 **Actions → Release → Run workflow**，选择要发布的分支。预发布时勾选 **Mark as a pre-release**，默认发布正式版。
 3. 工作流按锁文件缓存 npm 下载内容，完成构建、测试和 ZIP 校验后，为选中的提交创建 Release。标签、标题和说明均为 `v<VERSION>`，附件只有当前版本的安装包。预发布不会被标为 Latest。
 
-正式版和预发布都使用同一套数字版本号。若同一版本已发布为预发布，可在 GitHub 编辑该 Release 取消预发布标记，无需重新运行工作流。
+## Bob 检查更新
+
+从 1.2.1 开始，插件主页指向 [GitHub 仓库](https://github.com/xn-sakina/bob-plugin-qwen-mt-plus)。此前的安装包没有更新地址，需要手动安装一次 1.2.1 或更新版本。请保留原有的插件标识符，以便 Bob 识别为同一插件。
+
+Bob 通过 [appcast.json](https://raw.githubusercontent.com/xn-sakina/bob-plugin-qwen-mt-plus/main/appcast.json) 检查更新。首次正式发布前版本列表为空。正式发布成功后，工作流通过 `npm run release:appcast` 下载公开附件，与构建产物核对 SHA-256，再使用 GitHub 的 `contents: write` 权限把更新清单提交到 `main`。清单按版本号从新到旧排列。预发布跳过这一步。
+
+如果发布已成功但清单同步失败，重新运行同一次工作流即可。脚本会验证已有附件，避免重复创建 Release 或写入重复条目。若要把预发布转为正式版，先在 GitHub 取消预发布标记，再从同一提交运行正式发布流程以同步清单。
 
 ## 在 Bob 中使用
 

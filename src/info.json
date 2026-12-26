@@ -5,7 +5,8 @@
   "summary": "百炼 qwen-mt-plus 翻译，支持流式输出、术语表、翻译记忆和本地费用估算。",
   "icon": "130",
   "minBobVersion": "1.14.0",
-  "homepage": "https://help.aliyun.com/zh/model-studio/machine-translation",
+  "homepage": "https://github.com/xn-sakina/bob-plugin-qwen-mt-plus",
+  "appcast": "https://raw.githubusercontent.com/xn-sakina/bob-plugin-qwen-mt-plus/main/appcast.json",
   "options": [
     {
       "identifier": "apiKey",

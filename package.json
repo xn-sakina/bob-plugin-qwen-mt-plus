@@ -1,6 +1,6 @@
 {
   "name": "bob-plugin-qwen-mt-plus",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Qwen-MT-Plus translation plugin for Bob",
   "license": "MIT",
@@ -9,7 +9,8 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/plugin.test.cjs",
+    "test": "node --test tests/plugin.test.cjs tests/appcast.test.mjs",
+    "release:appcast": "node scripts/appcast.mjs",
     "ci": "npm run build && npm test"
   },
   "devDependencies": {
