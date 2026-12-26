@@ -1,4 +1,13 @@
 {
   "identifier": "local.bob.qwenmt.plus",
-  "versions": []
+  "versions": [
+    {
+      "version": "1.2.1",
+      "desc": "v1.2.1",
+      "sha256": "26c5318f07c891af67ca818a17973297ee2937cae52948eaa023773c80682a2b",
+      "url": "https://github.com/xn-sakina/bob-plugin-qwen-mt-plus/releases/download/v1.2.1/Qwen-MT-Plus-1.2.1.bobplugin",
+      "minBobVersion": "1.14.0",
+      "timestamp": 1798310242000
+    }
+  ]
 }
