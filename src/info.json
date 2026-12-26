@@ -1,0 +1,273 @@
+{
+  "identifier": "local.bob.qwenmt.plus",
+  "category": "translate",
+  "name": "百炼 · Qwen-MT-Plus",
+  "summary": "百炼 qwen-mt-plus 翻译，支持流式输出、术语表、翻译记忆和本地费用估算。",
+  "icon": "130",
+  "minBobVersion": "1.14.0",
+  "homepage": "https://help.aliyun.com/zh/model-studio/machine-translation",
+  "options": [
+    {
+      "identifier": "apiKey",
+      "title": "API Key",
+      "type": "text",
+      "textConfig": {
+        "type": "secure",
+        "height": 40,
+        "placeholderText": "sk-…"
+      },
+      "desc": "必填。请使用所选地域的百炼模型 API Key。点击验证会发送一次短句翻译请求。"
+    },
+    {
+      "identifier": "region",
+      "title": "百炼地域",
+      "type": "menu",
+      "defaultValue": "cn-beijing",
+      "menuValues": [
+        {
+          "title": "北京",
+          "value": "cn-beijing"
+        },
+        {
+          "title": "新加坡",
+          "value": "ap-southeast-1"
+        },
+        {
+          "title": "美国（弗吉尼亚）",
+          "value": "us-east-1"
+        },
+        {
+          "title": "德国（法兰克福）",
+          "value": "eu-central-1"
+        }
+      ]
+    },
+    {
+      "identifier": "workspace",
+      "title": "业务空间 ID",
+      "type": "text",
+      "textConfig": {
+        "type": "visible",
+        "height": 23,
+        "placeholderText": "例如 llm-xxxxxxxx"
+      },
+      "desc": "推荐填写以使用专属域名。留空走公共域名，德国必填。"
+    },
+    {
+      "identifier": "stream",
+      "title": "流式输出",
+      "type": "menu",
+      "defaultValue": "on",
+      "menuValues": [
+        {
+          "title": "开启",
+          "value": "on"
+        },
+        {
+          "title": "关闭",
+          "value": "off"
+        }
+      ]
+    },
+    {
+      "identifier": "source",
+      "title": "源语言",
+      "type": "menu",
+      "defaultValue": "follow",
+      "menuValues": [
+        {
+          "title": "跟随 Bob 选择（自动时由千问识别）",
+          "value": "follow"
+        },
+        {
+          "title": "始终使用 Bob 检测结果",
+          "value": "bob"
+        },
+        {
+          "title": "始终由千问自动识别",
+          "value": "auto"
+        }
+      ],
+      "desc": "目标语言在 Bob 翻译窗口右侧设置。选「自动选择」时，由 Bob 按第一、第二语言决定。"
+    },
+    {
+      "identifier": "format",
+      "title": "译文显示",
+      "type": "menu",
+      "defaultValue": "plain",
+      "menuValues": [
+        {
+          "title": "纯文本，保留原换行",
+          "value": "plain"
+        },
+        {
+          "title": "Markdown（Bob 1.21 及以上）",
+          "value": "markdown"
+        }
+      ]
+    },
+    {
+      "identifier": "include_usage",
+      "title": "用量与费用",
+      "type": "menu",
+      "defaultValue": "on",
+      "menuValues": [
+        {
+          "title": "译文底部显示用量和预估费用",
+          "value": "on"
+        },
+        {
+          "title": "译文底部仅显示用量",
+          "value": "tokens"
+        },
+        {
+          "title": "仅保留在 raw.usage 中",
+          "value": "raw"
+        },
+        {
+          "title": "关闭",
+          "value": "off"
+        }
+      ],
+      "desc": "按地域原价在本地计费。接口缺少统计时标注「本地粗估」，不追加请求。复制全文可能包含统计行。"
+    },
+    {
+      "identifier": "usageProtocol",
+      "title": "流式计量接口",
+      "type": "menu",
+      "defaultValue": "dashscope",
+      "menuValues": [
+        {
+          "title": "百炼原生 DashScope（推荐）",
+          "value": "dashscope"
+        },
+        {
+          "title": "OpenAI 兼容接口",
+          "value": "openai"
+        }
+      ],
+      "desc": "仅在开启流式输出和用量时生效。每次翻译只使用一个接口。"
+    },
+    {
+      "identifier": "terms",
+      "title": "术语表",
+      "type": "text",
+      "textConfig": {
+        "type": "visible",
+        "height": 70,
+        "placeholderText": "pull request => 拉取请求\ncommit => 提交"
+      },
+      "desc": "每行一组「原词 => 译词」，也可粘贴 terms JSON 数组。"
+    },
+    {
+      "identifier": "tm_list",
+      "title": "翻译记忆",
+      "type": "text",
+      "textConfig": {
+        "type": "visible",
+        "height": 70,
+        "placeholderText": "Changes saved. => 更改已保存。"
+      },
+      "desc": "每行一组「原句 => 译句」，也可粘贴 tm_list JSON 数组。"
+    },
+    {
+      "identifier": "domains",
+      "title": "领域提示",
+      "type": "text",
+      "textConfig": {
+        "type": "visible",
+        "height": 55,
+        "placeholderText": "Use concise technical language for software documentation."
+      },
+      "desc": "百炼要求使用英文。术语、记忆和提示都会随每次请求发送。"
+    },
+    {
+      "identifier": "prompt",
+      "title": "自定义提示",
+      "type": "text",
+      "textConfig": {
+        "type": "visible",
+        "height": 65,
+        "placeholderText": "Translate into {target_lang}. Keep code unchanged.\n{text}",
+        "keyWords": [
+          "{text}",
+          "{source_lang}",
+          "{target_lang}"
+        ]
+      },
+      "desc": "可选。用 {text} 插入原文，省略时自动附在末尾。语言选项优先。"
+    },
+    {
+      "identifier": "max_tokens",
+      "title": "最大输出",
+      "type": "text",
+      "textConfig": {
+        "type": "visible",
+        "height": 23,
+        "placeholderText": "1 – 8192"
+      },
+      "desc": "单位为 Token。以下模型参数留空时使用百炼默认值。"
+    },
+    {
+      "identifier": "temperature",
+      "title": "温度",
+      "type": "text",
+      "textConfig": {
+        "type": "visible",
+        "height": 23,
+        "placeholderText": "0 ≤ temperature < 2"
+      },
+      "desc": "温度与 Top P 建议只调其中一项。"
+    },
+    {
+      "identifier": "top_p",
+      "title": "Top P",
+      "type": "text",
+      "textConfig": {
+        "type": "visible",
+        "height": 23,
+        "placeholderText": "0 < top_p ≤ 1"
+      }
+    },
+    {
+      "identifier": "top_k",
+      "title": "Top K",
+      "type": "text",
+      "textConfig": {
+        "type": "visible",
+        "height": 23,
+        "placeholderText": "非负整数，超过 100 关闭 Top K"
+      }
+    },
+    {
+      "identifier": "seed",
+      "title": "随机种子",
+      "type": "text",
+      "textConfig": {
+        "type": "visible",
+        "height": 23,
+        "placeholderText": "0 – 2147483647 的整数"
+      }
+    },
+    {
+      "identifier": "repetition_penalty",
+      "title": "重复惩罚",
+      "type": "text",
+      "textConfig": {
+        "type": "visible",
+        "height": 23,
+        "placeholderText": "正数，1 表示不惩罚"
+      }
+    },
+    {
+      "identifier": "timeout",
+      "title": "超时（秒）",
+      "type": "text",
+      "textConfig": {
+        "type": "visible",
+        "height": 23,
+        "placeholderText": "默认 120，范围 30 – 300"
+      }
+    }
+  ]
+}

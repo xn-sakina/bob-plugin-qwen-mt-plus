@@ -1,0 +1,18 @@
+{
+  "name": "bob-plugin-qwen-mt-plus",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Qwen-MT-Plus translation plugin for Bob",
+  "license": "MIT",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/plugin.test.cjs",
+    "ci": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "fflate": "0.8.4"
+  }
+}
